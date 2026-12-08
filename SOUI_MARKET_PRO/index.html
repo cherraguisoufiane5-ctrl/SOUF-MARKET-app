@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>SOUFI STORE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#">SOUI <span>MARKET</span></a>
+  <form id="searchForm" class="search"><input id="searchInput" placeholder="قلب على منتج..." aria-label="البحث"><button>بحث</button></form>
+  <div class="top-actions">
+    <button id="cartBtn" class="navbtn">🛒 السلة <b id="cartCount">0</b></button>
+    <button id="accountBtn" class="navbtn">👤 الحساب</button>
+    <button id="themeBtn" class="navbtn" aria-label="الوضع الليلي">◐</button>
+  </div>
+</header>
+<nav class="subnav"><a href="#">الرئيسية</a><a href="#products">المنتجات</a><a href="#about">حول المتجر</a><span id="authStatus">غير مسجل الدخول</span></nav>
+<main class="wrap">
+  <section class="hero"><div><p class="eyebrow">مرحبا بك في</p><h1>SOUFI STORE</h1><p>اكتشف منتجاتك المفضلة وتسوق بسهولة وأمان.</p><a class="cta" href="#products">اكتشف المنتجات</a></div><div class="hero-icon">🛍️</div></section>
+  <section id="products">
+    <div class="section-head"><h2>تسوق حسب التصنيف</h2><span id="productCount" class="muted">...</span></div>
+    <div id="filters" class="filters"></div>
+    <div class="section-head"><h2>المنتجات</h2><select id="sortSelect"><option value="new">الأحدث</option><option value="low">الثمن: الأقل أولا</option><option value="high">الثمن: الأعلى أولا</option></select></div>
+    <div id="productGrid" class="grid"><div class="empty">جاري تحميل المنتجات...</div></div>
+  </section>
+  <section id="accountPanel" class="panel hidden">
+    <div class="section-head"><h2>حسابي</h2><button class="secondary" id="closeAccount">إغلاق</button></div>
+    <div id="accountContent"></div>
+  </section>
+  <section id="adminPanel" class="panel hidden">
+    <div class="section-head"><h2>لوحة الإدارة</h2><button class="secondary" id="closeAdmin">إغلاق</button></div>
+    <p class="muted">هذه اللوحة تظهر فقط للحساب الذي منحه مالك المشروع صلاحية المدير من لوحة Supabase.</p>
+    <form id="productForm">
+      <div class="formrow">
+        <label class="field">اسم المنتج<input id="pName" required maxlength="100"></label>
+        <label class="field">الثمن بالدرهم (MAD)<input id="pPrice" type="number" min="0.01" step="0.01" required></label>
+        <label class="field">التصنيف<input id="pCategory" required maxlength="40" placeholder="إلكترونيات"></label>
+        <label class="field">الكمية في المخزون<input id="pStock" type="number" min="0" max="999999" value="10" required></label>
+        <label class="field">رابط صورة المنتج (اختياري)<input id="pImage" type="url" placeholder="https://..."></label>
+        <label class="field">أو ارفع صورة من جهازك<input id="pImageFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      </div>
+      <label class="field">وصف المنتج<textarea id="pDesc" maxlength="1000" rows="3"></textarea></label>
+      <button>+ إضافة المنتج</button>
+    </form>
+    <div class="section-head"><h3>إدارة المنتجات</h3></div><div id="adminProducts"></div>
+    <div class="section-head"><h3>الطلبات الواردة</h3></div><div id="adminOrders"></div>
+  </section>
+  <section id="ordersPanel" class="panel hidden"><div class="section-head"><h2>طلباتي</h2><button class="secondary" id="closeOrders">إغلاق</button></div><div id="ordersList"></div></section>
+  <section id="about" class="panel"><h2>حول SOUFI STORE</h2><p class="muted">متجر إلكتروني مستقل. الدفع الإلكتروني غير مفعّل في هذه النسخة؛ الطلبات تسجل في قاعدة البيانات لتتم متابعتها من الإدارة.</p></section>
+</main>
+<footer>© 2026 SOUFI STORE — جميع الحقوق محفوظة</footer>
+<div id="modalRoot"></div><div id="toast" class="toast hidden" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
